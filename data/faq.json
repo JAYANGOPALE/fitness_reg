@@ -1,0 +1,42 @@
+[
+  {
+    "keywords": ["warm up", "warmup", "running", "jogging"],
+    "answer": "A good warm-up for running includes dynamic stretches like leg swings, high knees, butt kicks, and walking lunges. Aim for 5-10 minutes to get your blood flowing!"
+  },
+  {
+    "keywords": ["sore", "pain", "recovery", "muscles"],
+    "answer": "Muscle soreness (DOMS) is normal after a new workout. Focus on active recovery like walking, hydration, and sleep. If the pain is sharp, please rest and consult a professional."
+  },
+  {
+    "keywords": ["weight loss", "lose weight", "fat"],
+    "answer": "Sustainable weight loss combines a calorie deficit with regular physical activity. Focus on whole foods, protein, and consistency rather than crash diets."
+  },
+  {
+    "keywords": ["muscle", "gain", "protein"],
+    "answer": "To build muscle, focus on progressive overload in your strength training and ensure you're consuming enough protein (approx 1.6-2.2g per kg of bodyweight) and calories."
+  },
+  {
+    "keywords": ["water", "hydration", "drink"],
+    "answer": "General guidance is to drink about 2-3 liters of water a day, but this varies by activity level. If your urine is pale yellow, you're likely well-hydrated."
+  },
+  {
+    "keywords": ["sleep", "rest"],
+    "answer": "Quality sleep is crucial for recovery. Aim for 7-9 hours. Keep your room cool and dark, and avoid screens before bed to improve sleep quality."
+  },
+  {
+    "keywords": ["beginner", "start"],
+    "answer": "Start small! Consistency beats intensity. Try 3 days a week of full-body workouts or alternating brisk walking with strength training."
+  },
+  {
+    "keywords": ["plank", "core"],
+    "answer": "For a perfect plank: keep your body in a straight line from head to heels, engage your glutes and core, and don't let your lower back sag. Breathe!"
+  },
+  {
+    "keywords": ["keto", "diet"],
+    "answer": "The Keto diet is high-fat, low-carb. While effective for some, it's important to ensure you're getting enough nutrients. Consult a nutritionist for a plan tailored to you."
+  },
+  {
+    "keywords": ["yoga", "flexibility"],
+    "answer": "Yoga improves flexibility, strength, and balance. For beginners, Hatha or Vinyasa flow classes are great starting points."
+  }
+]
