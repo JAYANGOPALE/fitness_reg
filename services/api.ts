@@ -1,14 +1,26 @@
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 
-// For Android emulator, use 10.0.2.2 instead of localhost
-// For iOS simulator, use localhost
-// For physical devices, use your computer's local IP
 const getApiBaseUrl = () => {
   if (__DEV__) {
-    // Using local IP address for physical device testing
-    return 'http://192.168.29.162:3000';
+    // Attempt to automatically get the packager's IP address
+    const debuggerHost = Constants.expoConfig?.hostUri;
+    const localhost = debuggerHost?.split(':')[0];
+
+    if (localhost) {
+      return `http://${localhost}:3000`;
+    }
+
+    // Fallback for emulators if hostUri is not available
+    if (Platform.OS === 'android') {
+      return 'http://10.0.2.2:3000';
+    } else {
+      return 'http://localhost:3000';
+    }
   }
-  return 'https://your-production-api-url.com';
+  
+  // Production URL (should be set in environment variables in a real app)
+  return process.env.EXPO_PUBLIC_API_BASE_URL || 'https://your-production-api-url.com';
 };
 
 const API_BASE_URL = getApiBaseUrl();
@@ -94,12 +106,31 @@ export async function getChatHistory(userId: string): Promise<HistoryItem[]> {
   }
 }
 
+// Cache for medical keywords
+let cachedMedicalKeywords: string[] = ['broken', 'bleeding', 'heart attack', 'pain', 'injury', 'fracture', 'medication', 'swelling', 'fever', 'diagnose'];
+
+/**
+ * Fetch configuration from the backend, including dynamic medical keywords
+ */
+export async function fetchConfig(): Promise<void> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/config`);
+    if (response.ok) {
+      const data = await response.json();
+      if (data.medicalKeywords && Array.isArray(data.medicalKeywords)) {
+        cachedMedicalKeywords = data.medicalKeywords;
+      }
+    }
+  } catch (error) {
+    console.log('Could not fetch remote config, using defaults.');
+  }
+}
+
 /**
  * Check if message contains medical keywords (client-side safety check)
  */
 export function containsMedicalKeywords(message: string): boolean {
-  const medicalKeywords = ['broken', 'bleeding', 'heart attack', 'pain', 'injury', 'fracture', 'medication', 'swelling', 'fever', 'diagnose'];
   const lowerMessage = message.toLowerCase();
-  return medicalKeywords.some(keyword => lowerMessage.includes(keyword));
+  return cachedMedicalKeywords.some(keyword => lowerMessage.includes(keyword));
 }
 

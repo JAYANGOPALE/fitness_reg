@@ -56,7 +56,7 @@ npm install
 
 ### 2. Backend Setup
 
-1. Create a `.env` file in the root directory:
+1. Create a `.env` file in the root directory (copied from `.env.example`). You will need to add your OpenAI API key:
 ```env
 OPENAI_API_KEY=your_openai_api_key_here
 PORT=3000
@@ -70,6 +70,13 @@ npm run server
 The server will run on `http://localhost:3000` and initialize the SQLite database automatically.
 
 ### 3. Frontend Setup
+
+The app automatically attempts to connect to your computer's IP address (for physical devices) or `10.0.2.2` (for Android Emulator).
+
+**Optional:** To force a specific API URL, set it in your `.env` file:
+```env
+EXPO_PUBLIC_API_BASE_URL=http://your-ip-address:3000
+```
 
 1. Start the Expo app:
 ```bash
