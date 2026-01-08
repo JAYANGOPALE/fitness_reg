@@ -6,26 +6,39 @@ import {
   TouchableOpacity,
   ScrollView,
   Platform,
+  Image,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Colors } from '@/constants/theme';
+import { IconSymbol } from '@/components/ui/icon-symbol';
 
 type PersonalityType = 'A' | 'B' | 'C';
 
 const personalityDescriptions = {
   A: {
-    title: 'Type A: Encouragement Seeker',
-    description: 'Highly supportive coaching with emojis and focus on small wins. Perfect if you need motivation and positive reinforcement.',
+    title: 'Motivator',
+    subtitle: 'High Energy & Support',
+    description: 'Perfect for building confidence. Expect emojis, praise, and gentle nudges.',
+    icon: 'star.fill',
+    gradient: ['#F59E0B', '#FBBF24'] as const,
   },
   B: {
-    title: 'Type B: Creative Explorer',
-    description: 'Fun, playful coaching with non-traditional workouts. Great for those who want variety and avoid strict routines.',
+    title: 'Explorer',
+    subtitle: 'Fun & Creative',
+    description: 'Bored of routines? I\'ll keep things fresh with games and variety.',
+    icon: 'paperplane.fill',
+    gradient: ['#10B981', '#34D399'] as const,
   },
   C: {
-    title: 'Type C: Goal Finisher',
-    description: 'Concise, data-driven coaching with checklists and bullet points. Ideal for those who want actionable, structured guidance.',
+    title: 'Strategist',
+    subtitle: 'Data & Discipline',
+    description: 'Straight to the point. Metrics, plans, and no-nonsense coaching.',
+    icon: 'chart.bar.fill',
+    gradient: ['#4F46E5', '#818CF8'] as const,
   },
 };
 
@@ -33,6 +46,7 @@ export default function WelcomeScreen() {
   const [selectedPersonality, setSelectedPersonality] = useState<PersonalityType>('A');
   const router = useRouter();
   const colorScheme = useColorScheme();
+  const theme = Colors[colorScheme ?? 'light'];
   const isDark = colorScheme === 'dark';
 
   const handleStartChat = () => {
@@ -49,25 +63,23 @@ export default function WelcomeScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
+          <View style={styles.iconContainer}>
+            <LinearGradient
+              colors={['#4F46E5', '#60EFFF']}
+              style={styles.logoGradient}
+            >
+              <Text style={styles.logoText}>FIT</Text>
+            </LinearGradient>
+          </View>
           <ThemedText type="title" style={styles.title}>
-            🏋️ Adaptive Fitness Companion
+            Choose Your Coach
           </ThemedText>
           <ThemedText style={styles.subtitle}>
-            Your personalized AI fitness coach that adapts to your personality and progress
+            I adapt to your style. Who do you want in your corner today?
           </ThemedText>
         </View>
 
-        <View style={styles.introSection}>
-          <ThemedText style={styles.introText}>
-            Choose your coaching style to get started. Don't worry, you can always change it later!
-          </ThemedText>
-        </View>
-
-        <View style={styles.personalitySection}>
-          <ThemedText type="subtitle" style={styles.sectionTitle}>
-            Select Your Personality Type
-          </ThemedText>
-
+        <View style={styles.cardsContainer}>
           {(['A', 'B', 'C'] as PersonalityType[]).map((type) => {
             const isSelected = selectedPersonality === type;
             const desc = personalityDescriptions[type];
@@ -76,48 +88,55 @@ export default function WelcomeScreen() {
               <TouchableOpacity
                 key={type}
                 style={[
-                  styles.personalityCard,
-                  isSelected && styles.personalityCardSelected,
-                  isSelected && isDark && styles.personalityCardSelectedDark,
+                  styles.card,
+                  {
+                    backgroundColor: isSelected 
+                      ? (isDark ? 'rgba(79, 70, 229, 0.2)' : '#EEF2FF') 
+                      : theme.card,
+                    borderColor: isSelected ? theme.primary : 'transparent',
+                  },
                 ]}
                 onPress={() => setSelectedPersonality(type)}
-                activeOpacity={0.7}
+                activeOpacity={0.9}
               >
-                <View style={styles.personalityHeader}>
-                  <View
-                    style={[
-                      styles.radioButton,
-                      isSelected && styles.radioButtonSelected,
-                    ]}
-                  >
-                    {isSelected && <View style={styles.radioButtonInner} />}
-                  </View>
-                  <ThemedText type="defaultSemiBold" style={styles.personalityTitle}>
-                    {desc.title}
-                  </ThemedText>
-                </View>
-                <ThemedText style={styles.personalityDescription}>
-                  {desc.description}
-                </ThemedText>
+                 <View style={styles.cardHeader}>
+                    <LinearGradient
+                      colors={desc.gradient}
+                      style={styles.cardIcon}
+                    >
+                      <IconSymbol name={desc.icon} size={20} color="#FFF" />
+                    </LinearGradient>
+                    <View style={styles.cardHeaderText}>
+                      <ThemedText type="defaultSemiBold" style={styles.cardTitle}>{desc.title}</ThemedText>
+                      <ThemedText type="caption" style={styles.cardSubtitle}>{desc.subtitle}</ThemedText>
+                    </View>
+                    <View style={[styles.radio, isSelected && { borderColor: theme.primary }]}>
+                       {isSelected && <View style={[styles.radioInner, { backgroundColor: theme.primary }]} />} 
+                    </View>
+                 </View>
+                 <ThemedText style={styles.cardDesc}>{desc.description}</ThemedText>
               </TouchableOpacity>
             );
           })}
         </View>
+      </ScrollView>
 
+      <View style={[styles.footer, { backgroundColor: theme.background }]}>
         <TouchableOpacity
-          style={[styles.startButton, isDark && styles.startButtonDark]}
           onPress={handleStartChat}
           activeOpacity={0.8}
         >
-          <Text style={styles.startButtonText}>Start Chat</Text>
+          <LinearGradient
+            colors={['#4F46E5', '#4338CA']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.startButton}
+          >
+            <Text style={styles.startButtonText}>Start Training</Text>
+            <IconSymbol name="chevron.right" size={20} color="#FFF" />
+          </LinearGradient>
         </TouchableOpacity>
-
-        <View style={styles.footer}>
-          <ThemedText style={styles.footerText}>
-            💡 Tip: The coach adapts its style based on how long you've been using the app
-          </ThemedText>
-        </View>
-      </ScrollView>
+      </View>
     </ThemedView>
   );
 }
@@ -127,125 +146,127 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    padding: 20,
-    paddingTop: Platform.OS === 'ios' ? 60 : 40,
+    padding: 24,
+    paddingTop: Platform.OS === 'ios' ? 80 : 60,
+    paddingBottom: 100,
   },
   header: {
-    marginBottom: 30,
     alignItems: 'center',
+    marginBottom: 40,
+  },
+  iconContainer: {
+    marginBottom: 24,
+    shadowColor: '#4F46E5',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.3,
+    shadowRadius: 20,
+    elevation: 10,
+  },
+  logoGradient: {
+    width: 80,
+    height: 80,
+    borderRadius: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    transform: [{ rotate: '-5deg' }],
+  },
+  logoText: {
+    color: 'white',
+    fontSize: 28,
+    fontWeight: '900',
+    fontStyle: 'italic',
   },
   title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    marginBottom: 10,
+    fontSize: 32,
     textAlign: 'center',
+    marginBottom: 12,
   },
   subtitle: {
+    textAlign: 'center',
+    opacity: 0.6,
     fontSize: 16,
-    textAlign: 'center',
-    opacity: 0.8,
-    paddingHorizontal: 20,
+    lineHeight: 24,
+    maxWidth: '80%',
   },
-  introSection: {
-    marginBottom: 25,
-    padding: 15,
-    borderRadius: 12,
-    backgroundColor: 'rgba(0, 122, 255, 0.1)',
+  cardsContainer: {
+    gap: 16,
   },
-  introText: {
-    fontSize: 14,
-    lineHeight: 20,
-    textAlign: 'center',
-  },
-  personalitySection: {
-    marginBottom: 30,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    marginBottom: 15,
-    fontWeight: '600',
-  },
-  personalityCard: {
-    padding: 18,
-    marginBottom: 12,
-    borderRadius: 12,
+  card: {
+    padding: 20,
+    borderRadius: 20,
     borderWidth: 2,
-    borderColor: 'rgba(0, 0, 0, 0.1)',
-    backgroundColor: 'rgba(255, 255, 255, 0.5)',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: 12,
+    elevation: 3,
   },
-  personalityCardSelected: {
-    borderColor: '#007AFF',
-    backgroundColor: 'rgba(0, 122, 255, 0.1)',
-  },
-  personalityCardSelectedDark: {
-    borderColor: '#0A84FF',
-    backgroundColor: 'rgba(10, 132, 255, 0.2)',
-  },
-  personalityHeader: {
+  cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 12,
   },
-  radioButton: {
+  cardIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 16,
+  },
+  cardHeaderText: {
+    flex: 1,
+  },
+  cardTitle: {
+    fontSize: 18,
+    marginBottom: 2,
+  },
+  cardSubtitle: {
+    textTransform: 'uppercase',
+    fontWeight: '600',
+    fontSize: 11,
+    letterSpacing: 0.5,
+  },
+  cardDesc: {
+    opacity: 0.7,
+    lineHeight: 22,
+    paddingLeft: 64, // Align with text start
+  },
+  radio: {
     width: 24,
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: '#007AFF',
-    marginRight: 12,
+    borderColor: '#E5E7EB',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  radioButtonSelected: {
-    borderColor: '#007AFF',
-  },
-  radioButtonInner: {
+  radioInner: {
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#007AFF',
-  },
-  personalityTitle: {
-    fontSize: 16,
-    flex: 1,
-  },
-  personalityDescription: {
-    fontSize: 14,
-    lineHeight: 20,
-    marginLeft: 36,
-    opacity: 0.8,
-  },
-  startButton: {
-    backgroundColor: '#007AFF',
-    paddingVertical: 16,
-    paddingHorizontal: 32,
-    borderRadius: 12,
-    alignItems: 'center',
-    marginBottom: 20,
-    shadowColor: '#007AFF',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 5,
-  },
-  startButtonDark: {
-    backgroundColor: '#0A84FF',
-  },
-  startButtonText: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '600',
   },
   footer: {
-    padding: 15,
-    borderRadius: 12,
-    backgroundColor: 'rgba(142, 142, 147, 0.1)',
-    marginBottom: 20,
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    padding: 24,
+    paddingBottom: Platform.OS === 'ios' ? 40 : 24,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(0,0,0,0.05)',
   },
-  footerText: {
-    fontSize: 13,
-    textAlign: 'center',
-    opacity: 0.7,
+  startButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 18,
+    borderRadius: 16,
+    gap: 8,
+  },
+  startButtonText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: '700',
   },
 });
-

@@ -39,17 +39,6 @@ function containsMedicalKeywords(message) {
 }
 
 /**
- * GET /api/config
- * Returns public configuration and safety keywords
- */
-app.get('/api/config', (req, res) => {
-  res.json({
-    medicalKeywords: MEDICAL_KEYWORDS,
-    version: '1.0.0'
-  });
-});
-
-/**
  * Check if message matches any FAQ keywords strongly
  * Returns the answer if a strong match is found, null otherwise.
  */
@@ -158,11 +147,6 @@ function buildSystemPrompt(personality, daysUsed, lifestyleData) {
 app.post('/api/chat', async (req, res) => {
   try {
     const { message, personality, daysUsed, lifestyleData, userId } = req.body;
-    
-    if (!message || typeof message !== 'string' || message.trim() === '') {
-      return res.status(400).json({ error: 'Message is required and cannot be empty.' });
-    }
-
     const finalUserId = userId || 'default_user';
 
     // Ensure user exists in DB
